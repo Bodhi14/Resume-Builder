@@ -36,7 +36,8 @@ router.post('/login',(req,res)=>{
   router.post('/',async(req,res)=>{
     try {
       const {email,googleId}=req.body;
-      if (!email || !googleId) {
+      if (typeof email !== 'string' || !email.trim() ||
+          typeof googleId !== 'string' || !googleId.trim()) {
         return res.status(400).json({error:'Email and Google ID are required'});
       }
       let user=await User.findOne({email});
