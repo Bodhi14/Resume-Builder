@@ -7,7 +7,7 @@ const authRoute = require('./routes/auth');
 const resumeRoute = require('./routes/resumeDataHandler');
 const offerLetterRoute = require('./routes/offerLetterDataHandler');
 const getRoutes = require("./routes/getRoutes");
-const port = 5000 || process.env.PORT;
+const port = process.env.PORT || 5000;
 const connectDB = require('./config/db');
 connectDB();
 
@@ -21,6 +21,10 @@ app.use('/resume', resumeRoute);
 app.use('/offer_letter', offerLetterRoute);
 app.use('/edit', getRoutes);
 
-app.listen(port, () => {
-    console.log(`server started on port ${port}!`);
-})
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`server started on port ${port}!`);
+    });
+}
+
+module.exports = app;
