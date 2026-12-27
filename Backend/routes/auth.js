@@ -35,10 +35,13 @@ router.post('/login',(req,res)=>{
   
   router.post('/',async(req,res)=>{
     try {
-      const {email}=req.body;
+      const {email,googleId}=req.body;
+      if (!email || !googleId) {
+        return res.status(400).json({error:'Email and Google ID are required'});
+      }
       let user=await User.findOne({email});
       if(!user) {
-        user=new User({email});
+        user=new User({email,googleId});
         await user.save();
       }
       res.status(200).send(user);
